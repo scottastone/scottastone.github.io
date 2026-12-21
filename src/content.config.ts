@@ -18,14 +18,18 @@ function parsePublications(text: string) {
   });
 }
 
+// The /admin editor can write an optional field as empty text; treat that as missing.
+const optional = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((v) => (v === "" || v === null ? undefined : v), schema.optional());
+
 const writing = defineCollection({
   // Files starting with "_" (like _template.md) are ignored.
   loader: glob({ pattern: ["**/*.md", "!**/_*.md"], base: "./src/content/writing" }),
   schema: z.object({
     title: z.string(),
-    description: z.string().optional(),
+    description: optional(z.string()),
     date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
+    updated: optional(z.coerce.date()),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
   }),
@@ -37,12 +41,12 @@ const publications = defineCollection({
     title: z.string(),
     year: z.number(),
     venue: z.string(),
-    url: z.string().url().optional(),
-    pdf: z.string().optional(),
-    authors: z.string().optional(),
+    url: optional(z.string().url()),
+    pdf: optional(z.string()),
+    authors: optional(z.string()),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
-    thumb: z.string().optional(),
+    thumb: optional(z.string()),
   }),
 });
 

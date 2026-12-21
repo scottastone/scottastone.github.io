@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PubList from "../components/PubList.astro";
 import PostList from "../components/PostList.astro";
+import GazeTrail from "../components/GazeTrail.astro";
 import { profile, getPublications, getPosts } from "../lib/data";
 
 const pubs = await getPublications();
@@ -28,6 +29,7 @@ const jsonLd = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <section class="hero">
+    <GazeTrail />
     <p class="eyebrow">{profile.location}</p>
     <h1>{profile.name}{profile.credentials && <span class="cred">, {profile.credentials}</span>}</h1>
     <p class="hero-role">
@@ -110,3 +112,8 @@ const jsonLd = {
     </div>
   </section>
 </Base>
+
+<style>
+  /* Lets the gaze trail canvas sit behind the hero text. */
+  .hero { position: relative; isolation: isolate; }
+</style>

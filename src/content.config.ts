@@ -42,6 +42,7 @@ const publications = defineCollection({
     authors: z.string().optional(),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    thumb: z.string().optional(),
   }),
 });
 

@@ -5,6 +5,9 @@
 # Needed:   title, year, venue
 # Optional: url, authors, tags (a list in [square brackets]),
 #           featured (true shows it on the homepage), pdf (/files/your-file.pdf)
+#           thumb (a small picture next to a featured paper on the homepage:
+#             motion-dots, speech-wave, gaze-cursor, gaze-vector,
+#             or an image path like /files/fig.png)
 #           id (any unique word; made from the title if you leave it out)
 #
 # Tip: if a title contains a colon (:), wrap the whole title in "double quotes".
@@ -16,6 +19,7 @@
   url: https://arxiv.org/abs/2601.12577
   tags: [Reinforcement learning, Perception, Decision-making]
   featured: true
+  thumb: motion-dots
 
 - id: ai-speech-neuropsych-2025
   title: "AI-powered speech device as a tool for neuropsychological assessment of an older adult population: A preliminary study"
@@ -24,6 +28,7 @@
   url: https://doi.org/10.1016/j.actpsy.2025.105084
   tags: [Neuropsychology, AI, Speech]
   featured: true
+  thumb: speech-wave
 
 - id: unconscious-frustration-2023
   title: "Unconscious frustration: dynamically assessing user experience using eye and mouse tracking"
@@ -32,6 +37,7 @@
   url: https://doi.org/10.1145/3591137
   tags: [Eye tracking, Mouse tracking, UX]
   featured: true
+  thumb: gaze-cursor
 
 - id: 3d-gaze-vectors-2022
   title: Generating accurate 3D gaze vectors using synchronized eye tracking and motion capture
@@ -40,6 +46,7 @@
   url: https://doi.org/10.3758/s13428-022-01958-6
   tags: [Eye tracking, Motion capture]
   featured: true
+  thumb: gaze-vector
 
 - id: sub-cm-gaze-2021
   title: "Sub-centimeter 3D gaze vector accuracy on real-world tasks: an investigation of eye and motion capture calibration routines"

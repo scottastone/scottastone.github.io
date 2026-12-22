@@ -4,6 +4,19 @@ Personal site, built with [Astro](https://astro.build) as a static site and serv
 
 ## Editing the site
 
+### In your browser at scottstone.ca/admin
+
+Go to **https://scottstone.ca/admin/**, change text in the forms and press **Save**. Each save is a commit to `main`, so the live site updates a few minutes later, just like an edit on GitHub. It covers your profile, page headings and intros, publications and blog posts (with pictures). The editor is [Sveltia CMS](https://sveltiacms.app); what it shows is set in `public/admin/config.yml`.
+
+Signing in: click **Sign In Using Access Token** and paste a GitHub fine-grained personal access token that has access to only this repository, with **Contents: Read and write**. The browser remembers it, so this is once per browser. To sign a browser out, use the menu at the top right; to cut off a lost token, delete it at https://github.com/settings/personal-access-tokens.
+
+Two things to know:
+
+- Saving from the editor rewrites the whole file, so comments inside `profile.yaml` and `publications.yaml` are dropped (the comment block at the very top of each file is kept). The editor shows the same hints next to each field.
+- `_template.md` is hidden in the editor; use **New post** there instead.
+
+### On GitHub
+
 Everything you'd normally change is a plain text file. Edit it on GitHub (open the file, click the pencil, then **Commit changes** to `main`). The server checks GitHub every 2 minutes and rebuilds, so the live site updates a few minutes after you commit.
 
 For bigger edits across several files, press `.` on the repo page to open the same files in a full editor in your browser (github.dev).

@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Settings for the editor at scottstone.ca/admin (Sveltia CMS).
+# It reads and saves the same files you can edit on GitHub, so either way works.
+# Docs: https://sveltiacms.app/docs
+
+backend:
+  name: github
+  repo: scottastone/scottastone.github.io
+  branch: main
+  # Each save is one commit to main; the server picks it up within a few minutes.
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}” (from /admin)"
+    update: "Update {{collection}} “{{slug}}” (from /admin)"
+    delete: "Delete {{collection}} “{{slug}}” (from /admin)"
+    uploadMedia: "Upload “{{path}}” (from /admin)"
+    deleteMedia: "Delete “{{path}}” (from /admin)"
+
+app_title: Edit scottstone.ca
+site_url: https://scottstone.ca
+display_url: https://scottstone.ca
+logo:
+  src: /favicon.svg
+
+# Uploads made outside a post (for example a new CV) go to public/files/,
+# and are linked on the site as /files/<name>.
+media_folder: /public/files
+public_folder: /files
+
+output:
+  # Leave out optional fields you didn't fill in, rather than writing them empty.
+  omit_empty_optional_fields: true
+  yaml:
+    indent_sequences: true
+
+collections:
+  # ------------------------------------------------------------------ About you
+  - name: pages
+    label: Site text
+    label_singular: Page
+    icon: edit_note
+    files:
+      - name: profile
+        label: About me (homepage)
+        icon: person
+        file: src/data/profile.yaml
+        fields:
+          - { name: name, label: Name }
+          - { name: credentials, label: Credentials, required: false, hint: "Shown after your name in the headline, e.g. PhD. Leave empty to hide." }
+          - { name: title, label: Job title }
+          - { name: role, label: Organization, required: false }
+          - { name: location, label: Location, required: false }
+          - { name: email, label: Email }
+          - { name: tagline, label: Tagline, widget: text, hint: "One or two sentences under your name." }
+          - { name: about, label: About, widget: text, required: false, hint: "A blank line starts a new paragraph." }
+          - name: experience
+            label: Experience
+            label_singular: role
+            widget: list
+            required: false
+            hint: Newest first. Drag to reorder.
+            summary: "{{role}}, {{org}}"
+            fields:
+              - { name: role, label: Role }
+              - { name: org, label: Organization }
+              - { name: current, label: Current job (highlighted), widget: boolean, required: false }
+          - name: links
+            label: Links
+            label_singular: link
+            widget: list
+            required: false
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Label }
+              - { name: url, label: URL }
+          - name: documents
+            label: Documents (CV, resume)
+            label_singular: document
+            widget: list
+            required: false
+            summary: "{{label}}"
+            hint: Upload a new PDF to replace one. Files go in public/files/.
+            fields:
+              - { name: label, label: Label }
+              - { name: url, label: File, widget: file, accept: application/pdf }
+          - name: focus
+            label: What I do (cards)
+            label_singular: card
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title }
+              - { name: text, label: Text, widget: text }
+          - name: skills
+            label: Skills
+            label_singular: category
+            widget: list
+            required: false
+            summary: "{{category}}"
+            fields:
+              - { name: category, label: Category }
+              - { name: items, label: Skills, widget: list, hint: "One per line, or separated by commas." }
+          - name: education
+            label: Education
+            label_singular: degree
+            widget: list
+            required: false
+            summary: "{{degree}}, {{school}}"
+            fields:
+              - { name: degree, label: Degree }
+              - { name: school, label: School }
+
+      # ------------------------------------------------------ Headings & intros
+      - name: site
+        label: Headings and page intros
+        icon: title
+        file: src/data/site.yaml
+        fields:
+          - name: home
+            label: Homepage
+            widget: object
+            fields:
+              - { name: publications_shown, label: Featured papers shown, widget: number, value_type: int, min: 0, default: 4, hint: "Pick them with “Featured” in Publications." }
+              - { name: posts_shown, label: Recent posts shown, widget: number, value_type: int, min: 0, default: 3 }
+              - name: headings
+                label: Section headings
+                widget: object
+                fields:
+                  - { name: about, label: About, default: About }
+                  - { name: focus, label: What I do, default: What I do }
+                  - { name: publications, label: Publications, default: Research publications }
+                  - { name: writing, label: Writing, default: Writing }
+                  - { name: background, label: Background, default: Background }
+              - { name: contact_button, label: Contact button, default: Get in touch }
+          - name: publications
+            label: Publications page
+            widget: object
+            fields:
+              - { name: title, label: Heading, default: Publications }
+              - { name: intro, label: Intro, widget: text, required: false, hint: "{count} is replaced with the number of papers." }
+              - { name: description, label: Search engine description, required: false }
+          - name: writing
+            label: Writing page
+            widget: object
+            fields:
+              - { name: title, label: Heading, default: Writing }
+              - { name: intro, label: Intro, widget: text, required: false }
+              - { name: description, label: Search engine description, required: false }
+              - { name: empty, label: Text when there are no posts, default: Nothing published yet. }
+
+  # ---------------------------------------------------------------- Papers
+  - name: publications
+    label: Publications
+    icon: article
+    files:
+      - name: publications
+        label: Publications
+        file: src/data/publications.yaml
+        fields:
+          - name: publications
+            label: Publications
+            label_singular: paper
+            widget: list
+            root: true
+            add_to_top: true
+            summary: "{{year}} · {{title}}"
+            hint: Order doesn't matter; the site sorts by year.
+            fields:
+              - { name: id, label: ID, required: false, hint: "Optional. Made from the title if left empty." }
+              - { name: title, label: Title }
+              - { name: year, label: Year, widget: number, value_type: int }
+              - { name: venue, label: Journal or venue }
+              - { name: url, label: Link (DOI or URL), required: false }
+              - { name: authors, label: Authors, required: false }
+              - { name: tags, label: Tags, widget: list, required: false }
+              - { name: featured, label: Featured on homepage, widget: boolean, required: false }
+              - { name: thumb, label: Homepage picture, required: false, hint: "Small drawing next to a featured paper: motion-dots, speech-wave, gaze-cursor or gaze-vector, or an image path like /files/fig.png." }
+              - { name: pdf, label: PDF, widget: file, required: false, accept: application/pdf }
+
+  # ---------------------------------------------------------------- Posts
+  - name: writing
+    label: Writing
+    label_singular: post
+    icon: edit
+    folder: src/content/writing
+    create: true
+    # File name (and web address) comes from the title: scottstone.ca/writing/<slug>/
+    slug: "{{slug}}"
+    # Hide the template that's there for editing on GitHub.
+    filter: { field: title, pattern: "^(?!Example post$)" }
+    # Pictures are saved next to the post, which Astro resizes and compresses.
+    media_folder: ""
+    public_folder: ""
+    sortable_fields: [date, title]
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    preview_path: "writing/{{slug}}/"
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: Summary, required: false, hint: "One line, shown in the post list, RSS and link previews." }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+      - { name: updated, label: Last updated, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false, required: false, hint: "Turn on to keep a post off the live site while you work on it." }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Post, widget: markdown }

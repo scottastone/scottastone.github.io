@@ -10,6 +10,8 @@
     <!-- Sveltia CMS: a free, open-source editor that saves straight to the
          GitHub repo. Its settings (what can be edited, and how) are in
          config.yml next to this file. -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!-- data-cfasync="false" stops Cloudflare Rocket Loader from rewriting this
+         script, which leaves the editor as a blank white page. -->
+    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" data-cfasync="false"></script>
   </body>
 </html>
